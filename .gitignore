@@ -1,0 +1,12 @@
+/build/
+/data/
+/reports/
+/config.txt
+/ai_log.txt
+*.class
+*.log
+/out/
+/.vscode/settings.json
+/.env
+/.env.*
+/HANDOFF_PROMPT.md
