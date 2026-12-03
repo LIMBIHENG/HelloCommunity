@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><title>HelloCommunity — Discover nearby</title><link rel="icon" href="/assets/logo.png" type="image/png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/glass.css"><script type="module" src="/app.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<div id="app">
+<div class="workspace"><header class="app-header">
+<div class="header-left">
+<a href="#dashboard" class="brand" title="HelloCommunity 3D Earth"><img src="/assets/logo.png" alt="HelloCommunity logo" width="32" height="32"><span>HelloCommunity</span></a>
+</div>
+<form id="header-search" class="header-search glass-pill" role="search"><span data-icon="search"></span><input id="global-search" aria-label="Search events" placeholder="Search events, topics, venues..." maxlength="200" autocomplete="off" aria-expanded="false" aria-controls="search-suggestions"><kbd>Ctrl K</kbd><div id="search-suggestions" class="liquid-glass" role="listbox" hidden></div></form>
+<div class="header-right">
+<button class="mobile-search-toggle glass-pill" data-action="toggle-mobile-search" aria-label="Search events" aria-expanded="false" title="Search"><span data-icon="search"></span></button>
+<nav aria-label="Main navigation" id="navigation" class="header-nav glass-pill">
+<button data-view="dashboard" aria-current="page" title="3D Earth Dashboard" aria-label="Earth"><span data-icon="home"></span><span class="nav-label">Earth</span></button>
+<button data-view="events" title="Events List" aria-label="Events"><span data-icon="calendar"></span><span class="nav-label">Events</span></button>
+<button data-view="radar" title="14-Day Opportunity Radar" aria-label="Radar"><span data-icon="grid"></span><span class="nav-label">Radar</span></button>
+<button data-view="saved" title="Saved Opportunities" aria-label="Saved"><span data-icon="bookmark"></span><span class="nav-label">Saved</span></button>
+<button data-view="ai" title="AI Assistant" aria-label="AI Assistant"><span data-icon="sparkle"></span><span class="nav-label">AI</span></button>
+<button data-view="admin" id="admin-nav" title="Admin Settings" aria-label="Admin" hidden><span data-icon="settings"></span><span class="nav-label">Admin</span></button>
+</nav>
+<button class="free-time-pill glass-pill" data-action="free-time" title="Find a fit for your free time" aria-label="Free Time"><span data-icon="clock"></span></button>
+<button class="region-control glass-pill" data-action="location" title="Choose region or radius"><span data-icon="pin"></span><span id="location-label">Worldwide</span><span data-icon="chevron"></span></button>
+<button class="notification-button" data-action="notifications" aria-label="Notifications" title="Notifications"><span data-icon="bell"></span></button>
+<button class="profile-menu" data-action="profile" title="Account profile"><span class="avatar" id="avatar">S</span><span data-icon="chevron"></span></button>
+<span id="location-status" hidden>Worldwide</span><span id="profile-name" hidden>Student demo</span><span id="profile-role" hidden></span><span id="server-status" hidden>Connecting</span>
+</div>
+</header>
+<main id="main" tabindex="-1"><div class="page-heading" hidden><div><h1 id="page-title"></h1><p id="page-description"></p></div></div>
+<section id="discovery-controls" hidden aria-label="Discovery filters"><form id="filters" class="filter-bar"><input name="q" type="search" aria-label="Filter search" placeholder="Search keywords, venue, organizer…"><select name="category" aria-label="Category"><option value="">All categories</option><option value="technology">Technology</option><option value="education">Education</option><option value="community">Community</option><option value="arts">Arts</option><option value="sports">Sports</option><option value="other">Other</option></select><select name="days" aria-label="Date interval"><option value="7">Next 7 days</option><option value="14" selected>Next 14 days</option><option value="30">Next 30 days</option></select><label class="checkbox"><input type="checkbox" name="freeOnly">Free only</label><button type="submit" class="button primary">Apply</button><button type="button" class="text-button" data-action="clear-filters">Reset</button></form><span id="filter-summary" hidden></span></section>
+<div id="view-content" aria-live="polite"><div class="loading">Connecting to Java…</div></div></main></div></div>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button class="icon-button" data-action="close-modal" aria-label="Close dialog">×</button></div><div id="modal-body"></div></dialog><div id="toast" role="status" hidden></div><noscript>Enable JavaScript for the dashboard, or use the Java Scanner console with run.ps1.</noscript></body></html>
