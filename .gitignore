@@ -10,3 +10,4 @@
 /.env
 /.env.*
 /HANDOFF_PROMPT.md
+.vercel
