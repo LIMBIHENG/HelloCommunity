@@ -1,0 +1,5 @@
+# Upload only what the site needs (keeps videos, config.txt and docs out of deployments)
+/*
+!/api
+!/web
+!/vercel.json
