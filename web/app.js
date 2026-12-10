@@ -129,11 +129,18 @@ async function loadView() {
   try {
     let events, dashboard, saved, health, ranked;
     if (daily && state.user) {
-      ({ events, dashboard, ranked } = daily);
       [saved, health] = await Promise.all([api('/saved'), api('/health')]);
+      if (health?.dataVersion && daily.dataVersion !== health.dataVersion) {
+        // Event data changed since this was cached (e.g. a new deploy): drop the stale cache and refetch.
+        clearDailyCache();
+        [events, dashboard, ranked] = await Promise.all([api('/events' + params), api('/dashboard' + params), api('/rankings' + params)]);
+        writeDailyCache(params, { events, dashboard, ranked, dataVersion: health.dataVersion });
+      } else {
+        ({ events, dashboard, ranked } = daily);
+      }
     } else {
       [events, dashboard, saved, health, ranked] = await Promise.all([api('/events' + params), api('/dashboard' + params), state.user ? api('/saved') : Promise.resolve([]), api('/health'), api('/rankings' + params)]);
-      if (state.user) writeDailyCache(params, { events, dashboard, ranked });
+      if (state.user) writeDailyCache(params, { events, dashboard, ranked, dataVersion: health?.dataVersion });
     }
     if (id !== state.load) return;
     Object.assign(state, { events, dashboard, saved, health, ranked }); $('#server-status').textContent = 'Java connected';
