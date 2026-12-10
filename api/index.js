@@ -1,5 +1,7 @@
 const crypto = require('crypto');
 const seedEvents = require('./_seed.json');
+// Changes whenever the deployed event data changes, so browsers drop their daily cache.
+const DATA_VERSION = process.env.VERCEL_DEPLOYMENT_ID || crypto.createHash('sha1').update(JSON.stringify(seedEvents)).digest('hex').slice(0, 12);
 
 const DEFAULT_ZONE = 'Asia/Kuala_Lumpur';
 const MAX_BODY_BYTES = 32768;
@@ -748,6 +750,7 @@ module.exports = async function handler(req, res) {
         status: 'ok',
         mode: 'VERCEL_SERVERLESS',
         events: 'SEED_DATA',
+        dataVersion: DATA_VERSION,
         luma: state.luma,
         tavily: state.tavily,
         mapbox: state.mapbox,
